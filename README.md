@@ -21,10 +21,12 @@ plugins/
 
 ## Install
 
+`<repo>` is where you cloned this repository, such as `~/git/00_about/plugins` on Linux or `~/git/00_personal/plugins` on the Mac.
+
 | Harness | Steps |
 |---|---|
-| pi | `pi install ~/git/00_about/plugins/harness/jstack/pi`, then `/reload`. Run `/skill:jstack-mode <task>` |
-| Claude Code | `/plugin marketplace add ~/git/00_about/plugins`, then `/plugin install jstack@jisang-plugins`. Run `/jstack:jstack-mode <task>` |
+| pi | `pi install <repo>/harness/jstack/pi`, then `/reload`. Run `/skill:jstack-mode <task>` |
+| Claude Code | `/plugin marketplace add <repo>`, then `/plugin install jstack@jisang-plugins`. Run `/jstack:jstack-mode <task>` |
 | Cursor | Copy or link `jstack/` into `~/.cursor/plugins/local/jstack` |
 
 ## Change jstack
@@ -43,7 +45,7 @@ plugins/
 
 ## jstack source
 
-- Upstream: <https://github.com/cursor/plugins/tree/main/pstack>, commit `7a583913eb1b` (pstack 0.15.46)
+- Upstream: <https://github.com/cursor/plugins/tree/main/pstack>, commit `4d5593ed7f5d` (pstack 0.15.49). First copied at `7a583913eb1b` (0.15.46)
 - Renames: `pstack`→`jstack`, `poteto-mode`→`jstack-mode`, `poteto-agent`→`jstack-agent`, `poteto-help`→`jstack-help`, `setup-pstack`→`setup-jstack`
 - Added: pi harness (`jstack/docs/harness/pi.md`, `harness/jstack/pi/`) and talk notes (`jstack/docs/talk.md`)
 - Not copied: `cursor-team-kit` (`/deslop`, `control-cli`, `control-ui`), the upstream CI, and schema validation

@@ -12,7 +12,7 @@ Answer the user's question about jstack, hand them a prompt they can send, and l
 
 A message that asks for work, such as "use jstack to fix this bug", is not a help question. Read [`jstack-mode`](../jstack-mode/SKILL.md), do the work under it, and mention once that a Custom Mode keeps it on.
 
-This file maps questions to the skills and guide pages that hold the answers. Those files own the details. Read the file you route to before you quote it, and trust it when it disagrees with this map. The links here point into the installed plugin, which the user may not be able to open, so give the user the file's path under `~/git/00_about/plugins/jstack/`.
+This file maps questions to the skills and guide pages that hold the answers. Those files own the details. Read the file you route to before you quote it, and trust it when it disagrees with this map. The links here point into the installed plugin, which the user may not be able to open, so give the user the file's public copy: `https://github.com/JisangYun00/plugins/blob/main/jstack/` followed by its path in jstack.
 
 ## Find out what they need
 
@@ -45,7 +45,7 @@ Installing changes nothing until the user invokes a skill. Only `/setup-jstack` 
 
 If cost is the worry, say where the tokens go and how to spend fewer. jstack spends extra tokens on subagents and review panels. Rerun `/setup-jstack` and pick a smaller budget or cheaper models. A role set to `auto` or `inherit-parent` runs on the chat's model, which saves tokens when the chat runs on Auto or a cheaper model. A shorter panel list runs fewer subagents, one for each entry. Save `/jstack-mode` for work that needs rigor.
 
-jstack is built for Cursor names. It also installs in Claude Code, where each command takes a `jstack:` prefix, such as `/jstack:jstack-mode`, and in pi, where each command is `/skill:<name>`, such as `/skill:jstack-mode`. The [Claude Code adapter](../../docs/harness/claude-code.md) and the [pi adapter](/home/jisang/git/00_about/plugins/jstack/docs/harness/pi.md) map the Cursor names, and a step that needs a Cursor-only feature, such as Bugbot or Automations, is skipped with a one-line note.
+jstack is built for Cursor names. It also installs in Claude Code, where each command takes a `jstack:` prefix, such as `/jstack:jstack-mode`, and in pi, where each command is `/skill:<name>`, such as `/skill:jstack-mode`. The [Claude Code adapter](../../docs/harness/claude-code.md) and the [pi adapter](https://github.com/JisangYun00/plugins/blob/main/jstack/docs/harness/pi.md) map the Cursor names, and a step that needs a Cursor-only feature, such as Bugbot or Automations, is skipped with a one-line note.
 
 Other tools can read the skills, because they use the Agent Skills format. But most workflow skills, including `/jstack-mode`, `/how`, and `/teach`, spawn Cursor subagents, some with per-role models, and Custom Modes and `/loop` are Cursor features, so those parts may not work there.
 
@@ -70,6 +70,7 @@ The default answer is `/jstack-mode`, which runs most of the others when its ste
 | Do any non-trivial task with rigor | [`/jstack-mode`](../jstack-mode/SKILL.md) |
 | Check that the agent understood their goal and the problem before it starts | [`/in-your-own-words`](../in-your-own-words/SKILL.md) |
 | Get a prompt rewritten deeper, not bigger, before sending it: what a top professional would add, their raw material and methods, and an outside check. It returns the prompt and doesn't do the task | [`/sharpen`](../sharpen/SKILL.md) |
+| Learn the expert words for what they're building, including words borrowed from neighboring fields, with every cited source checked, and get their description rewritten with them | [`/reframe`](../reframe/SKILL.md) |
 | Know how code works now, or where new code should live | [`/how`](../how/SKILL.md) |
 | Know why code is shaped this way, or where a number came from | [`/why`](../why/SKILL.md) |
 | Understand a change or subsystem, explained plainly | [`/teach`](../teach/SKILL.md) |
@@ -91,7 +92,7 @@ The default answer is `/jstack-mode`, which runs most of the others when its ste
 | Bring a verification skill and its feature map back in line with the app | [`/maintain-verification-skill`](../maintain-verification-skill/SKILL.md) |
 | Formally verify a race, invariant, or other property that tests rarely reach | [`/create-formal-verification-skill`](../create-formal-verification-skill/SKILL.md) |
 | Bring a formal verification back in line after the code it covers changed, and learn whether a failure is drift or a bug | [`/maintain-formal-verification-skill`](../maintain-formal-verification-skill/SKILL.md) |
-| Show a PM or designer what the user sees as a chart checked by a TLA+ model, with the shortest path to each state that breaks a rule | [`/statechart`](../statechart/SKILL.md) |
+| Show a TLA+ model or a Lean 4 proof as Mermaid charts, with the shortest path to each rule break or unproven gap | [`/statechart`](../statechart/SKILL.md) |
 | Vet a performance number before reporting or acting on it | [`/benchmark-checklist`](../benchmark-checklist/SKILL.md) |
 | Run a large or cross-cutting change, or one to review after stepping away | [`/figure-it-out`](../figure-it-out/SKILL.md) |
 | Keep a decision log during a run, and review it afterward | [`/show-me-your-work`](../show-me-your-work/SKILL.md) |

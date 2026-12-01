@@ -17,11 +17,13 @@ const HARNESSES = [
 const GUIDE = "docs/guide";
 const COMMAND = "node scripts/generate-jstack-harness-trees.mjs";
 const LINK = /\]\(([^)\s]+)\)/g;
+// A URL, not a local path, so every machine generates the same tree whatever the clone path.
+const PUBLIC = "https://github.com/JisangYun00/plugins/blob/main/jstack";
 const README = `# jstack harness tree
 
 This folder is generated from \`jstack/skills\`, \`jstack/agents\`, \`jstack/${GUIDE}\`, \`jstack/docs/harness\`, \`jstack/README.md\`, \`jstack/LICENSE\`, and \`jstack/plugin.json\`. Do not edit it by hand.
 
-Cursor uses \`jstack/\` directly. Claude Code installs \`claude-code/\`, and pi installs \`pi/\`. Each tree leaves out the rest of \`jstack/\`, such as \`jstack/automations\` and \`jstack/assets\`. A relative link to a jstack file that a tree leaves out points at its absolute path in \`jstack/\` instead.
+Cursor uses \`jstack/\` directly. Claude Code installs \`claude-code/\`, and pi installs \`pi/\`. Each tree leaves out the rest of \`jstack/\`, such as \`jstack/automations\` and \`jstack/assets\`. A relative link to a jstack file that a tree leaves out points at its GitHub copy instead.
 
 After editing those sources, run \`${COMMAND}\` from the repository root and commit the result.
 `;
@@ -166,7 +168,7 @@ function render({ tree, label, adapter: ADAPTER, manifests }) {
     const text = entry.bytes.toString("utf8").replace(LINK, (link, href) => {
       const target = resolve(path, href);
       if (!target || target.split("/")[0] === ".." || has(files, target)) return link;
-      return `](${join(PSTACK, target)}${href.slice(href.search(/[#?]|$/))})`;
+      return `](${PUBLIC}/${target}${href.slice(href.search(/[#?]|$/))})`;
     });
     entry.bytes = Buffer.from(text);
   }
@@ -174,7 +176,7 @@ function render({ tree, label, adapter: ADAPTER, manifests }) {
 }
 
 // Each harness installs only its tree, so a relative link that works from jstack/ has to work inside the tree too.
-// Links to jstack files that a tree leaves out already point at their absolute path, so a failure here is a link that leaves jstack/.
+// Links to jstack files that a tree leaves out already point at their GitHub URL, so a failure here is a link that leaves jstack/.
 const rendered = new Map([["README.md", { bytes: Buffer.from(README), executable: false }]]);
 const dangling = [];
 for (const harness of HARNESSES) {

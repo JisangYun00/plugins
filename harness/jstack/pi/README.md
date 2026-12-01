@@ -2,7 +2,7 @@
 
 jstack is Jisang Yun's working copy of [pstack](https://github.com/cursor/plugins/tree/main/pstack) by [poteto](https://x.com/poteto) (Lauren Tan), MIT licensed. The skills, playbooks, principles, and agents are pstack's, renamed so they can change here on their own: `pstack` is `jstack`, `poteto-mode` is `jstack-mode`, `poteto-agent` is `jstack-agent`, and `poteto-help` is `jstack-help`. "i" in this readme and the guide is poteto, the original author.
 
-The idea comes from poteto's talk [All Code Is Slop (Except Mine)](https://www.youtube.com/watch?v=O_zcc6Xl12g). Notes on the talk are in [`docs/talk.md`](/home/jisang/git/00_about/plugins/jstack/docs/talk.md).
+The idea comes from poteto's talk [All Code Is Slop (Except Mine)](https://www.youtube.com/watch?v=O_zcc6Xl12g). Notes on the talk are in [`docs/talk.md`](https://github.com/JisangYun00/plugins/blob/main/jstack/docs/talk.md).
 
 there's a growing sense that ai writes too much slop code. i agree. i don't want to ship like a team of twenty slop artists. throughput without quality is not a goal i aspire to. if you want to go fast, go deep first.
 
@@ -12,12 +12,12 @@ there's a growing sense that ai writes too much slop code. i agree. i don't want
 
 ## install
 
-jstack lives in `~/git/00_about/plugins/jstack`, one plugin in the `plugins` repository. This folder is the source. `node scripts/generate-jstack-harness-trees.mjs`, run from the repository root, writes one installable copy per harness under `harness/jstack/`. After you change jstack, run it again and commit the result. `--check` fails while a generated copy is out of date.
+jstack is the `jstack` folder of [the `plugins` repository](https://github.com/JisangYun00/plugins). Below, `<repo>` is where you cloned it. This folder is the source. `node scripts/generate-jstack-harness-trees.mjs`, run from the repository root, writes one installable copy per harness under `harness/jstack/`. After you change jstack, run it again and commit the result. `--check` fails while a generated copy is out of date.
 
 | harness | install | adapter |
 |---|---|---|
-| pi | `pi install ~/git/00_about/plugins/harness/jstack/pi`, then `/reload`. Commands are `/skill:<name>`, such as `/skill:jstack-mode`. | [pi adapter](./docs/harness/pi.md) |
-| Claude Code | `/plugin marketplace add ~/git/00_about/plugins`, then `/plugin install jstack@jisang-plugins`. Commands take a `jstack:` prefix, such as `/jstack:jstack-mode`. | [Claude Code adapter](/home/jisang/git/00_about/plugins/jstack/docs/harness/claude-code.md) |
+| pi | `pi install <repo>/harness/jstack/pi`, then `/reload`. Commands are `/skill:<name>`, such as `/skill:jstack-mode`. | [pi adapter](./docs/harness/pi.md) |
+| Claude Code | `/plugin marketplace add <repo>`, then `/plugin install jstack@jisang-plugins`. Commands take a `jstack:` prefix, such as `/jstack:jstack-mode`. | [Claude Code adapter](https://github.com/JisangYun00/plugins/blob/main/jstack/docs/harness/claude-code.md) |
 | Cursor | copy or link this `jstack/` folder into `~/.cursor/plugins/local/jstack`. | none, the skills use Cursor names |
 
 Each adapter maps the Cursor names in the skills to that harness. A step that needs a Cursor-only feature, such as Bugbot or Automations, is skipped with a one-line note.
@@ -118,6 +118,7 @@ to keep [`/jstack-mode`](./skills/jstack-mode/SKILL.md) on across turns, pick it
 | [`/jstack-help`](./skills/jstack-help/SKILL.md) | you're new to jstack, or unsure which skill, playbook, or principle fits. finds out what you're trying to do, answers that part, and hands you a prompt to type. runs only when you type `/jstack-help`. |
 | [`/in-your-own-words`](./skills/in-your-own-words/SKILL.md) | you want the agent to play back your goal and the problem before it starts. runs only when you type `/in-your-own-words`. |
 | [`/sharpen`](./skills/sharpen/SKILL.md) | you want a prompt made deeper, not bigger, before you send it: what a top professional would do that you didn't ask for, the raw material they'd start from, their methods and tools, and an outside check that the result is right. hands back the rewritten prompt, which asks the agent to prototype any choice an experiment can settle and leaves product and preference choices to you. doesn't do the task. runs only when you type `/sharpen`. |
+| [`/reframe`](./skills/reframe/SKILL.md) | you can't name what you're building, so you can't ask an agent for it clearly. starts from your files and your own words. if they could describe more than one problem, it lists the two or three it could be, with the sign that tells each apart, and picks the likeliest. then it gives 8 to 12 expert terms ranked by how much they'd change what you build, each tied to the part of your description it names and to a real project whose link it checked. borrows terms from 2 or 3 neighboring fields that solved the same problem under other names, says where each analogy breaks, then rewrites your description with the new words. runs only when you type `/reframe`. |
 | [`/how`](./skills/how/SKILL.md) | you want a walkthrough of how a subsystem works. |
 | [`/why`](./skills/why/SKILL.md) | you want to know why something was built this way. answers from the record, not the code: the commits and pr discussions that introduced it and each later change, and other sources when that trail is thin. cites what the authors wrote, marks its own inferences, and says what the record does not answer. |
 | [`/recall`](./skills/recall/SKILL.md) | you're starting or resuming work and want your recent context on a topic rebuilt from your own chat history and the shared record, handed back as a tight current-state brief. |
@@ -144,7 +145,7 @@ to keep [`/jstack-mode`](./skills/jstack-mode/SKILL.md) on across turns, pick it
 | [`/maintain-verification-skill`](./skills/maintain-verification-skill/SKILL.md) | your verify skill's feature map has drifted from the app. source wave + one live pass, at most one PR of proven corrections. |
 | [`/create-formal-verification-skill`](./skills/create-formal-verification-skill/SKILL.md) | tests can't reach the case that breaks a race, retry, state machine, parser, or unsafe code. verifies one property with the tool that fits and generates a project-local skill to recheck it on every change. |
 | [`/maintain-formal-verification-skill`](./skills/maintain-formal-verification-skill/SKILL.md) | code your formal verification covers has changed since it was last checked. updates the model, harness, or properties to match the code, reruns, and says whether each failure is drift in the verification or a bug in the code. |
-| [`/statechart`](./skills/statechart/SKILL.md) | someone who owns the behavior needs to see it, not read a spec. checks a tla+ model, draws what the user sees as a mermaid statechart, marks each state that breaks a rule, and gives the shortest path to each one. |
+| [`/statechart`](./skills/statechart/SKILL.md) | someone who owns the behavior or proof needs to see it, not read a spec. checks a tla+ model or a lean 4 proof, draws it as mermaid, marks each rule break or unproven gap, and gives the shortest path to each one. |
 | [`/unslop`](./skills/unslop/SKILL.md) | you're cleaning up writing. removes AI tells. |
 | [`/bro`](./skills/bro/SKILL.md) | you want the last message restated in plain human language, no jargon. |
 | [`/technical-writing`](./skills/technical-writing/SKILL.md) | layered doc standard (Diátaxis + Google developer style + STE + Global English) for docs, RFCs, readmes, PR descriptions, commit messages. |
@@ -272,9 +273,9 @@ when a default changes, a rule written before the change still pins the old defa
 
 ## automations
 
-jstack also ships a dormant [benny automation pack](/home/jisang/git/00_about/plugins/jstack/automations/benny). benny triages slack issue reports, then reproduces and fixes confirmed bugs with real ui evidence. its files are not registered as slash skills.
+jstack also ships a dormant [benny automation pack](https://github.com/JisangYun00/plugins/blob/main/jstack/automations/benny). benny triages slack issue reports, then reproduces and fixes confirmed bugs with real ui evidence. its files are not registered as slash skills.
 
-to set it up, point cursor at [`FOR_AGENTS.md`](/home/jisang/git/00_about/plugins/jstack/automations/benny/FOR_AGENTS.md). setup copies the pack into the target repository at `.cursor/automations/benny/`, enables jstack there for shared skills, and keeps user configuration outside the copied pack. benny runs on cursor automations, so it is cursor-only.
+to set it up, point cursor at [`FOR_AGENTS.md`](https://github.com/JisangYun00/plugins/blob/main/jstack/automations/benny/FOR_AGENTS.md). setup copies the pack into the target repository at `.cursor/automations/benny/`, enables jstack there for shared skills, and keeps user configuration outside the copied pack. benny runs on cursor automations, so it is cursor-only.
 
 ## license
 
